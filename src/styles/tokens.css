@@ -1,0 +1,19 @@
+:root {
+  --color-bg: #f4f1e9;
+  --color-surface: #e7dfd0;
+  --color-glass: rgb(244 241 233 / 72%);
+  --color-text: #1b1917;
+  --color-muted: #5c574f;
+  --color-primary: #7a4a2b;
+  --color-accent: #b4874a;
+  --color-focus: #1c6b5e;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
