@@ -7,6 +7,7 @@ import {
   patterns,
   presetUkuran,
 } from "../../content";
+import { validasiUkuran } from "./validasi";
 
 /** Urutan langkah konfigurator sesuai docs/03. */
 export const langkahConfigurator = [
@@ -75,7 +76,10 @@ export const useConfigurator = create<StateConfigurator>((set) => ({
     set((state) => ({
       config: {
         ...state.config,
-        ukuran: { ...state.config.ukuran, [kunci]: nilai },
+        ukuran: {
+          ...state.config.ukuran,
+          [kunci]: validasiUkuran(kunci, nilai),
+        },
       },
     })),
   terapkanPreset: (preset) =>

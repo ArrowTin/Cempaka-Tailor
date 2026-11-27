@@ -59,4 +59,12 @@ describe("store konfigurator", () => {
     expect(state.config.garmentId).toBe(garments[1].id);
     expect(state.langkah).toBe(5);
   });
+
+  it("membatasi ukuran yang diubah ke rentang contoh", () => {
+    const store = useConfigurator.getState();
+    store.ubahUkuran("lingkarDada", 999);
+    expect(useConfigurator.getState().config.ukuran.lingkarDada).toBe(120);
+    store.ubahUkuran("lingkarDada", 10);
+    expect(useConfigurator.getState().config.ukuran.lingkarDada).toBe(70);
+  });
 });

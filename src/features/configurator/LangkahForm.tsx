@@ -161,6 +161,9 @@ export function LangkahForm() {
               </small>
             </label>
           ))}
+        <p className="demo-note">
+          Pratinjau 3D mengikuti ukuran ini; data tetap di browser ini.
+        </p>
       </div>
     );
   }
