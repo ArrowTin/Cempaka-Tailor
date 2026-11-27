@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import { PageMeta } from "../../components/PageMeta";
 import { garments } from "../../content";
 import {
   LangkahForm,
@@ -20,6 +21,10 @@ export function Desain() {
 
   return (
     <main className="layout-container desain">
+      <PageMeta
+        title="Desain Pakaian Custom 3D — Cempaka Tailor"
+        description="Atur bentuk, kain, motif, dan ukuran pakaian custom, lalu lihat pratinjau 3D. Contoh demo."
+      />
       <h1>Desain Pakaian Custom</h1>
       <p>
         Contoh: pilih bentuk, kain, motif, ukuran, lalu lihat pratinjau. Semua

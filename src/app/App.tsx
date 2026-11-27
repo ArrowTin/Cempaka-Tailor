@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
+import { RouteFocus } from "../components/RouteFocus";
 import { Beranda } from "../pages/beranda/Beranda";
 import { Desain } from "../pages/desain/Desain";
 import { Katalog } from "../pages/katalog/Katalog";
@@ -9,6 +10,7 @@ import { TidakDitemukan } from "../pages/TidakDitemukan";
 export function App() {
   return (
     <BrowserRouter>
+      <RouteFocus />
       <a className="skip-link" href="#konten-utama">
         Lewati ke konten
       </a>

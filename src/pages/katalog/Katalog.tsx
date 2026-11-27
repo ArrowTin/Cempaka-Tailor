@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { PageMeta } from "../../components/PageMeta";
 import type { CatalogItem } from "../../content";
 import { catalog, garments, patterns } from "../../content";
 import { useConfigurator } from "../../features/configurator";
@@ -29,6 +30,10 @@ export function Katalog() {
 
   return (
     <main className="layout-container katalog">
+      <PageMeta
+        title="Katalog Desain — Cempaka Tailor"
+        description="Lihat contoh katalog desain pakaian Cempaka Tailor dan pakai sebagai titik awal konfigurator."
+      />
       <header className="katalog-header">
         <h1>Katalog Desain</h1>
         <p>
@@ -70,7 +75,7 @@ export function Katalog() {
               <MiniGambar item={item} />
               <div className="katalog-kartu-isi">
                 <p className="katalog-label">{item.label}</p>
-                <h3>{item.nama}</h3>
+                <h2>{item.nama}</h2>
                 <p className="katalog-jenis">
                   {bentuk?.jenis ?? "Jenis Contoh"}
                 </p>

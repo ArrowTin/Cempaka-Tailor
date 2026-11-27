@@ -13,6 +13,7 @@ export function Footer() {
             target="_blank"
           >
             Lihat lokasi di peta
+            <span className="sr-only"> (buka tab baru)</span>
           </a>
         </p>
         <p>© 2026 Cempaka Tailor — versi demo</p>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Reveal } from "../../animations";
+import { PageMeta } from "../../components/PageMeta";
 import { catalog, fabrics, garments } from "../../content";
 import { HeroPreview } from "../../three/scenes";
 import "./beranda.css";
@@ -20,6 +21,10 @@ export function Beranda() {
 
   return (
     <main className="beranda layout-container">
+      <PageMeta
+        title="Cempaka Tailor — Jahit Custom, Lihat dalam 3D"
+        description="Demo desain pakaian custom: pilih bentuk, kain, motif, dan ukuran, lalu lihat hasilnya dalam 3D."
+      />
       <section className="hero" aria-labelledby="hero-judul">
         <Reveal className="hero-konten" duration={600}>
           <h1 id="hero-judul">
@@ -122,6 +127,7 @@ export function Beranda() {
               target="_blank"
             >
               Lihat lokasi di peta
+              <span className="sr-only"> (buka tab baru)</span>
             </a>
           </p>
         </Reveal>
