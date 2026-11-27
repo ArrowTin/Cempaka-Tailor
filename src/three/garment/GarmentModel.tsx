@@ -94,6 +94,8 @@ export type GarmentModelProps = {
   fabricId?: string;
   patternId?: string;
   warna?: string;
+  /** Skala [lebar, tinggi, kedalaman] dari ukuran; bawaan = 1. */
+  skala?: [number, number, number];
 };
 
 /** Pilih model dan material prosedural berdasarkan data konten. */
@@ -102,6 +104,7 @@ export function GarmentModel({
   fabricId,
   patternId,
   warna = "#7a4a2b",
+  skala = [1, 1, 1],
 }: GarmentModelProps) {
   const { material } = useGarmentMaterial({ fabricId, patternId, warna });
 
@@ -112,7 +115,11 @@ export function GarmentModel({
     model = <Rok material={material} />;
   }
 
-  return <group rotation={[0, 0.35, 0]}>{model}</group>;
+  return (
+    <group rotation={[0, 0.35, 0]} scale={skala}>
+      {model}
+    </group>
+  );
 }
 
 export default GarmentModel;

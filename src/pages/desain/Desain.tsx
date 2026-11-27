@@ -5,6 +5,7 @@ import {
   Stepper,
   useConfigurator,
 } from "../../features/configurator";
+import { skalaModel } from "../../features/configurator/size";
 import { Preview3D } from "../../three/core";
 import "./desain.css";
 
@@ -36,6 +37,7 @@ export function Desain() {
               fabricId={config.fabricId}
               patternId={config.patternId}
               warna={config.warna}
+              skala={skalaModel(config.ukuran, bentuk?.model3d)}
             />
           </Preview3D>
         </div>
