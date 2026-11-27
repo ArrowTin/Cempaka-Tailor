@@ -1,34 +1,39 @@
+import type * as THREE from "three";
+import { useGarmentMaterial } from "../materials";
+
 type ModelProps = {
-  warna: string;
+  material: THREE.Material;
 };
 
 /** Kemeja: badan pipih, lengan panjang, kerah dan placket depan. */
-function Kemeja({ warna }: ModelProps) {
+function Kemeja({ material }: ModelProps) {
   return (
     <>
-      <mesh position={[0, 0.12, 0]} scale={[1, 1, 0.58]}>
+      <mesh position={[0, 0.12, 0]} scale={[1, 1, 0.58]} material={material}>
         <capsuleGeometry args={[0.5, 0.95, 8, 24]} />
-        <meshStandardMaterial color={warna} roughness={0.68} />
       </mesh>
       <mesh
         position={[-0.62, 0.42, 0]}
         rotation={[0, 0, 0.28]}
         scale={[1, 1, 0.7]}
+        material={material}
       >
         <capsuleGeometry args={[0.16, 0.62, 6, 16]} />
-        <meshStandardMaterial color={warna} roughness={0.68} />
       </mesh>
       <mesh
         position={[0.62, 0.42, 0]}
         rotation={[0, 0, -0.28]}
         scale={[1, 1, 0.7]}
+        material={material}
       >
         <capsuleGeometry args={[0.16, 0.62, 6, 16]} />
-        <meshStandardMaterial color={warna} roughness={0.68} />
       </mesh>
-      <mesh position={[0, 0.92, 0]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh
+        position={[0, 0.92, 0]}
+        rotation={[Math.PI / 2, 0, 0]}
+        material={material}
+      >
         <torusGeometry args={[0.2, 0.055, 10, 24]} />
-        <meshStandardMaterial color={warna} roughness={0.68} />
       </mesh>
       <mesh position={[0, 0.15, 0.29]}>
         <boxGeometry args={[0.05, 0.9, 0.02]} />
@@ -39,28 +44,27 @@ function Kemeja({ warna }: ModelProps) {
 }
 
 /** Blus: siluet melebar ke bawah dengan lengan pendek dan garis pinggang. */
-function Blus({ warna }: ModelProps) {
+function Blus({ material }: ModelProps) {
   return (
     <>
-      <mesh position={[0, 0.1, 0]} scale={[1, 1, 0.62]}>
+      <mesh position={[0, 0.1, 0]} scale={[1, 1, 0.62]} material={material}>
         <cylinderGeometry args={[0.5, 0.68, 1.5, 28]} />
-        <meshStandardMaterial color={warna} roughness={0.7} />
       </mesh>
       <mesh
         position={[-0.56, 0.52, 0]}
         rotation={[0, 0, 0.35]}
         scale={[1, 1, 0.7]}
+        material={material}
       >
         <capsuleGeometry args={[0.15, 0.3, 6, 16]} />
-        <meshStandardMaterial color={warna} roughness={0.7} />
       </mesh>
       <mesh
         position={[0.56, 0.52, 0]}
         rotation={[0, 0, -0.35]}
         scale={[1, 1, 0.7]}
+        material={material}
       >
         <capsuleGeometry args={[0.15, 0.3, 6, 16]} />
-        <meshStandardMaterial color={warna} roughness={0.7} />
       </mesh>
       <mesh position={[0, -0.05, 0]} scale={[1, 1, 0.64]}>
         <cylinderGeometry args={[0.55, 0.55, 0.08, 28]} />
@@ -71,37 +75,44 @@ function Blus({ warna }: ModelProps) {
 }
 
 /** Rok: pinggang sempit dan badan melebar ke bawah. */
-function Rok({ warna }: ModelProps) {
+function Rok({ material }: ModelProps) {
   return (
     <>
       <mesh position={[0, 0.72, 0]}>
         <cylinderGeometry args={[0.44, 0.46, 0.16, 28]} />
         <meshStandardMaterial color="#b4874a" roughness={0.6} />
       </mesh>
-      <mesh position={[0, 0, 0]}>
+      <mesh position={[0, 0, 0]} material={material}>
         <cylinderGeometry args={[0.46, 0.82, 1.3, 32]} />
-        <meshStandardMaterial color={warna} roughness={0.72} />
       </mesh>
     </>
   );
 }
 
-type GarmentModelProps = {
+export type GarmentModelProps = {
   model3d: string;
+  fabricId?: string;
+  patternId?: string;
   warna?: string;
 };
 
-/** Pilih model prosedural berdasarkan `model3d` dari data konten. */
+/** Pilih model dan material prosedural berdasarkan data konten. */
 export function GarmentModel({
   model3d,
+  fabricId,
+  patternId,
   warna = "#7a4a2b",
 }: GarmentModelProps) {
-  let model = <Kemeja warna={warna} />;
+  const { material } = useGarmentMaterial({ fabricId, patternId, warna });
+
+  let model = <Kemeja material={material} />;
   if (model3d === "blus-prosedural") {
-    model = <Blus warna={warna} />;
+    model = <Blus material={material} />;
   } else if (model3d === "rok-prosedural") {
-    model = <Rok warna={warna} />;
+    model = <Rok material={material} />;
   }
 
   return <group rotation={[0, 0.35, 0]}>{model}</group>;
 }
+
+export default GarmentModel;

@@ -8,6 +8,17 @@
   font-size: var(--text-lg);
 }
 
+.garment-kelompok {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.garment-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 .garment-pilihan {
   display: flex;
   flex-wrap: wrap;
@@ -15,6 +26,9 @@
 }
 
 .garment-tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-surface);
@@ -26,6 +40,14 @@
   transition:
     background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
+}
+
+.garment-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(27 25 23 / 28%);
+  flex-shrink: 0;
 }
 
 .garment-tombol:hover {
