@@ -71,6 +71,8 @@
 }
 
 .filter-chip {
+  position: relative;
+  overflow: hidden;
   min-height: 44px;
   padding: var(--space-2) var(--space-5);
   border: 1px solid var(--line-soft);
@@ -82,23 +84,29 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%);
   cursor: pointer;
   transition:
-    transform var(--motion-fast) var(--ease-out),
     background var(--motion-fast) var(--ease-out),
     box-shadow var(--motion-fast) var(--ease-out);
 }
 
-.filter-chip:hover {
-  transform: translateY(-2px);
-  background: rgb(255 255 255 / 78%);
+.filter-chip-label {
+  position: relative;
+  z-index: 1;
 }
 
-.filter-chip:active {
-  transform: scale(0.97);
+.filter-chip-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(122 74 43 / 14%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+
+.filter-chip:hover {
+  background: rgb(255 255 255 / 78%);
 }
 
 .filter-chip[aria-pressed="true"] {
   border-color: var(--color-primary);
-  background: rgb(122 74 43 / 12%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 70%),
     0 4px 12px -6px rgb(122 74 43 / 45%);

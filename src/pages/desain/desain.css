@@ -66,6 +66,8 @@
 }
 
 .stepper button {
+  position: relative;
+  overflow: hidden;
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line-soft);
@@ -76,23 +78,28 @@
   font-size: var(--text-sm);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
   cursor: pointer;
-  transition:
-    transform var(--motion-fast) var(--ease-out),
-    background var(--motion-fast) var(--ease-out);
+  transition: background var(--motion-fast) var(--ease-out);
+}
+
+.stepper-label {
+  position: relative;
+  z-index: 1;
+}
+
+.stepper-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(122 74 43 / 14%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%);
 }
 
 .stepper button:hover {
-  transform: translateY(-2px);
   background: rgb(255 255 255 / 82%);
-}
-
-.stepper button:active {
-  transform: scale(0.97);
 }
 
 .stepper button[aria-current="step"] {
   border-color: var(--color-primary);
-  background: rgb(122 74 43 / 12%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 70%),
     0 4px 12px -6px rgb(122 74 43 / 45%);

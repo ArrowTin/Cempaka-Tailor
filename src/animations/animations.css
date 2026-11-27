@@ -1,29 +1,5 @@
+/* Entrance kini ditangani motion/react. CSS hanya jaga konten tetap tampil
+   bila inline style dari Motion tidak sempat diterapkan. */
 .reveal {
-  --reveal-delay: 0ms;
-  --reveal-duration: 360ms;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1)
-      var(--reveal-delay),
-      transform var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1)
-      var(--reveal-delay);
-  }
-
-  .reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  opacity: 1;
 }

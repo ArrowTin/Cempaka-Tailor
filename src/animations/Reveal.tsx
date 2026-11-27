@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { revealDelay } from "./revealDelay";
-import { useReveal } from "./useReveal";
 import "./animations.css";
 
 type RevealTag = "div" | "section" | "article" | "li" | "h2";
@@ -21,9 +21,9 @@ type RevealProps = {
 };
 
 /**
- * Pembungkus transisi scroll ringan (CSS + IntersectionObserver).
- * Hanya `opacity` dan `transform` yang dianimasikan; reduced-motion mematikan
- * transisi dan langsung menampilkan konten.
+ * Entrance sekali saat elemen masuk viewport. Spring dipakai supaya gerak
+ * terasa hidup tanpa efek "fade-slide" yang seragam di seluruh halaman.
+ * `reduced-motion` langsung menampilkan konten.
  */
 export function Reveal({
   as = "div",
@@ -34,62 +34,38 @@ export function Reveal({
   index = 0,
   labelledBy,
 }: RevealProps) {
-  const { ref, revealed } = useReveal<HTMLElement>();
-  const classes = ["reveal", revealed ? "is-revealed" : "", className]
-    .filter(Boolean)
-    .join(" ");
+  const kurangiGerak = useReducedMotion();
+  const MotionTag = useMemo(() => motion.create(as), [as]);
+  const classes = ["reveal", className].filter(Boolean).join(" ");
   const style: RevealStyle = {};
 
-  if (index > 0) {
-    style["--reveal-delay"] = `${revealDelay(index)}ms`;
-  }
   if (typeof duration === "number" && duration > 0) {
     style["--reveal-duration"] = `${duration}ms`;
   }
 
-  const styleProp = Object.keys(style).length > 0 ? style : undefined;
-
-  if (as === "section") {
-    return (
-      <section
-        ref={ref}
-        id={id}
-        aria-labelledby={labelledBy}
-        className={classes}
-        style={styleProp}
-      >
-        {children}
-      </section>
-    );
-  }
-
-  if (as === "article") {
-    return (
-      <article ref={ref} id={id} className={classes} style={styleProp}>
-        {children}
-      </article>
-    );
-  }
-
-  if (as === "li") {
-    return (
-      <li ref={ref} id={id} className={classes} style={styleProp}>
-        {children}
-      </li>
-    );
-  }
-
-  if (as === "h2") {
-    return (
-      <h2 ref={ref} id={id} className={classes} style={styleProp}>
-        {children}
-      </h2>
-    );
-  }
+  const gerak = kurangiGerak
+    ? {}
+    : {
+        initial: { opacity: 0, y: 14 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.15, margin: "0px 0px -12% 0px" },
+        transition: {
+          type: "spring" as const,
+          stiffness: 260,
+          damping: 26,
+          delay: revealDelay(index) / 1000,
+        },
+      };
 
   return (
-    <div ref={ref} id={id} className={classes} style={styleProp}>
+    <MotionTag
+      id={id}
+      aria-labelledby={labelledBy}
+      className={classes}
+      style={Object.keys(style).length > 0 ? style : undefined}
+      {...gerak}
+    >
       {children}
-    </div>
+    </MotionTag>
   );
 }
