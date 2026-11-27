@@ -1,0 +1,52 @@
+.preview-3d {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-contact);
+}
+
+.preview-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.preview-poster svg {
+  width: min(60%, 200px);
+  height: auto;
+  max-width: 100%;
+}
+
+.preview-poster figcaption {
+  position: absolute;
+  inset-inline: var(--space-3);
+  bottom: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.preview-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.preview-debug {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  background: rgb(27 25 23 / 60%);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+}
