@@ -1,0 +1,154 @@
+.katalog {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.katalog-header p {
+  max-width: 62ch;
+  color: var(--color-muted);
+}
+
+.katalog-filter {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.katalog-filter legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.katalog-filter .demo-note {
+  margin: 0;
+}
+
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.katalog-kartu {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-lg);
+  background: var(--color-glass);
+  backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
+  box-shadow: var(--shadow-soft);
+}
+
+.katalog-mini {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  background: var(--color-surface);
+}
+
+.katalog-kartu-isi {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+.katalog-label {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.katalog-kartu h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.katalog-jenis {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.katalog-deskripsi {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.katalog-kartu-isi .demo-note {
+  margin: 0 0 var(--space-2);
+}
+
+.katalog-kartu .cta {
+  width: 100%;
+}
+
+.katalog-kartu .cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.katalog-ajakan {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-lg);
+  background: var(--color-glass);
+}
+
+.katalog-ajakan h2 {
+  margin: 0;
+}
+
+.katalog-ajakan .demo-note {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .katalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .katalog-kartu-isi,
+  .katalog-ajakan {
+    padding: var(--space-4);
+  }
+}
