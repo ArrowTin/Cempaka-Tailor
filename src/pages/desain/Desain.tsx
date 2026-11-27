@@ -1,16 +1,19 @@
+import { garments } from "../../content";
 import {
   LangkahForm,
   Stepper,
   useConfigurator,
 } from "../../features/configurator";
-import { ModelPratinjau } from "../../features/configurator/ModelPratinjau";
 import { Preview3D } from "../../three/core";
+import { GarmentModel } from "../../three/garment";
 import "./desain.css";
 
 export function Desain() {
   const langkah = useConfigurator((state) => state.langkah);
+  const config = useConfigurator((state) => state.config);
   const berikutnya = useConfigurator((state) => state.berikutnya);
   const sebelumnya = useConfigurator((state) => state.sebelumnya);
+  const bentuk = garments.find((item) => item.id === config.garmentId);
 
   return (
     <main className="layout-container desain">
@@ -23,10 +26,13 @@ export function Desain() {
         <div className="desain-kanvas">
           <Preview3D
             className="desain-preview"
-            deskripsi={`Contoh pratinjau 3D pakaian pada langkah ${langkah} dari 5.`}
+            deskripsi={`Contoh model 3D ${bentuk?.nama ?? "pakaian"} pada langkah ${langkah} dari 5.`}
             fallbackAlasan="Pratinjau 3D dimatikan di perangkat ini; pilihan desain tetap bisa dipakai."
           >
-            <ModelPratinjau />
+            <GarmentModel
+              model3d={bentuk?.model3d ?? garments[0].model3d}
+              warna={config.warna}
+            />
           </Preview3D>
         </div>
         <section className="desain-panel" aria-labelledby="desain-panel-judul">
