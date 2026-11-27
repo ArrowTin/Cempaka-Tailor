@@ -1,0 +1,23 @@
+# --- Dokumen kerja lokal (wajib, AGENTS.md bagian 0) ---
+AGENTS.md
+AGENTS-LAMPIRAN.md
+CLAUDE.md
+GEMINI.md
+.agents/
+docs/
+TASKS.md
+PROGRESS.md
+graphify-out/
+
+# --- Umum ---
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+
+# --- Tooling agent lokal (hasil pasang skill; hapus baris ini bila ingin ikut commit) ---
+.claude/
+.opencode/
+*.fvk-backup
