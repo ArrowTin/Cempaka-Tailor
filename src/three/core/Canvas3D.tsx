@@ -6,6 +6,7 @@ type Canvas3DProps = {
   dpr: number;
   deskripsi: string;
   debug: boolean;
+  frameloop?: "always" | "demand";
   children: ReactNode;
 };
 
@@ -18,13 +19,14 @@ export default function Canvas3D({
   dpr,
   deskripsi,
   debug,
+  frameloop = "demand",
   children,
 }: Canvas3DProps) {
   return (
     <div className="preview-canvas" role="img" aria-label={deskripsi}>
       <Canvas
         dpr={dpr}
-        frameloop={active ? "demand" : "never"}
+        frameloop={active ? frameloop : "never"}
         camera={{ position: [0, 0.2, 4], fov: 38 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >

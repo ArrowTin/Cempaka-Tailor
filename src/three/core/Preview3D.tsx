@@ -20,6 +20,10 @@ type Preview3DProps = {
   deskripsi: string;
   fallbackAlasan?: string;
   className?: string;
+  /** "always" untuk adegan beranimasi; default "demand" agar hemat daya. */
+  frameloop?: "always" | "demand";
+  /** Poster khusus per halaman; default memakai PosterFallback. */
+  poster?: ReactNode;
 };
 
 /**
@@ -31,6 +35,8 @@ export function Preview3D({
   deskripsi,
   fallbackAlasan,
   className,
+  frameloop,
+  poster,
 }: Preview3DProps) {
   const reducedMotion = useReducedMotion();
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -65,10 +71,12 @@ export function Preview3D({
       {showCanvas ? (
         <Suspense
           fallback={
-            <PosterFallback
-              deskripsi={deskripsi}
-              alasan="Memuat pratinjau 3D…"
-            />
+            poster ?? (
+              <PosterFallback
+                deskripsi={deskripsi}
+                alasan="Memuat pratinjau 3D…"
+              />
+            )
           }
         >
           <Canvas3D
@@ -76,15 +84,18 @@ export function Preview3D({
             dpr={dpr}
             deskripsi={deskripsi}
             debug={configFeatures.debugPerf}
+            frameloop={frameloop}
           >
             {children}
           </Canvas3D>
         </Suspense>
       ) : (
-        <PosterFallback
-          deskripsi={deskripsi}
-          alasan={capabilityFallback ? fallbackAlasan : undefined}
-        />
+        (poster ?? (
+          <PosterFallback
+            deskripsi={deskripsi}
+            alasan={capabilityFallback ? fallbackAlasan : undefined}
+          />
+        ))
       )}
     </div>
   );

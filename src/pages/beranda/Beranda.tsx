@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Reveal } from "../../animations";
 import { catalog, fabrics, garments } from "../../content";
+import { HeroPreview } from "../../three/scenes";
 import "./beranda.css";
 
 const langkah = [
@@ -9,33 +11,6 @@ const langkah = [
   "Isi ukuran",
   "Lihat hasil dalam 3D",
 ];
-
-function PosterPakaian() {
-  return (
-    <div className="poster">
-      <svg viewBox="0 0 200 240" role="img" aria-labelledby="poster-judul">
-        <title id="poster-judul">
-          Contoh pratinjau pakaian sebelum kanvas 3D tersedia
-        </title>
-        <path
-          d="M72 38 58 52 38 74l18 20 10-9v105a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8V85l10 9 18-20-20-22-14-14-16 10-16-10Z"
-          fill="var(--color-primary)"
-          opacity="0.9"
-        />
-        <path d="M84 38h32l-16 18-16-18Z" fill="var(--color-accent)" />
-        <path
-          d="M84 92h32"
-          stroke="var(--color-bg)"
-          strokeWidth="3"
-          opacity="0.7"
-        />
-      </svg>
-      <span className="poster-label">
-        Pratinjau statis — kanvas 3D menyusul
-      </span>
-    </div>
-  );
-}
 
 export function Beranda() {
   const [bentuk, setBentuk] = useState(garments[0].id);
@@ -46,7 +21,7 @@ export function Beranda() {
   return (
     <main className="beranda layout-container">
       <section className="hero" aria-labelledby="hero-judul">
-        <div>
+        <Reveal className="hero-konten" duration={600}>
           <h1 id="hero-judul">
             Rancang pakaianmu sendiri, lihat hasilnya dalam 3D sebelum dijahit.
           </h1>
@@ -63,34 +38,42 @@ export function Beranda() {
             </Link>
           </div>
           <p className="demo-note">Ini versi demo. Belum menerima pesanan.</p>
-        </div>
-        <PosterPakaian />
+        </Reveal>
+        <HeroPreview />
       </section>
 
       <section className="section" aria-labelledby="cara-judul">
-        <h2 id="cara-judul">Cara kerja</h2>
+        <Reveal as="h2" id="cara-judul">
+          Cara kerja
+        </Reveal>
         <ol className="langkah">
-          {langkah.map((teks) => (
-            <li key={teks}>{teks}</li>
+          {langkah.map((teks, index) => (
+            <Reveal as="li" key={teks} index={index}>
+              {teks}
+            </Reveal>
           ))}
         </ol>
       </section>
 
       <section className="section" aria-labelledby="katalog-judul">
-        <h2 id="katalog-judul">Sorotan katalog</h2>
+        <Reveal as="h2" id="katalog-judul">
+          Sorotan katalog
+        </Reveal>
         <div className="kartu-grid">
-          {catalog.slice(0, 3).map((item) => (
-            <article className="kartu" key={item.id}>
+          {catalog.slice(0, 3).map((item, index) => (
+            <Reveal as="article" className="kartu" key={item.id} index={index}>
               <h3>{item.nama}</h3>
               <p>{item.deskripsi}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="section" aria-labelledby="coba-judul">
-        <h2 id="coba-judul">Coba ubah desain</h2>
-        <div className="mini-config">
+        <Reveal as="h2" id="coba-judul">
+          Coba ubah desain
+        </Reveal>
+        <Reveal className="mini-config">
           <label>
             Bentuk
             <select
@@ -120,24 +103,28 @@ export function Beranda() {
           <p className="mini-hasil" aria-live="polite">
             Contoh pilihanmu: {namaBentuk} dengan {namaKain}.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="section" aria-labelledby="lokasi-judul">
-        <h2 id="lokasi-judul">Lokasi &amp; kontak</h2>
-        <p>
-          RFVV+JM6, Jl. Raya Sanggau Ledo, Bani Amas, Kec. Bengkayang, Kabupaten
-          Bengkayang, Kalimantan Barat 79211
-        </p>
-        <p>
-          <a
-            href="https://maps.app.goo.gl/CmnPiFFrYwHeggFMA"
-            rel="noreferrer"
-            target="_blank"
-          >
-            Lihat lokasi di peta
-          </a>
-        </p>
+        <Reveal as="h2" id="lokasi-judul">
+          Lokasi &amp; kontak
+        </Reveal>
+        <Reveal>
+          <p>
+            RFVV+JM6, Jl. Raya Sanggau Ledo, Bani Amas, Kec. Bengkayang,
+            Kabupaten Bengkayang, Kalimantan Barat 79211
+          </p>
+          <p>
+            <a
+              href="https://maps.app.goo.gl/CmnPiFFrYwHeggFMA"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Lihat lokasi di peta
+            </a>
+          </p>
+        </Reveal>
       </section>
     </main>
   );
