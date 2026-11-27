@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { garments } from "../../content";
 import {
   LangkahForm,
@@ -5,8 +6,9 @@ import {
   useConfigurator,
 } from "../../features/configurator";
 import { Preview3D } from "../../three/core";
-import { GarmentModel } from "../../three/garment";
 import "./desain.css";
+
+const GarmentModel = lazy(() => import("../../three/garment/GarmentModel"));
 
 export function Desain() {
   const langkah = useConfigurator((state) => state.langkah);
@@ -31,6 +33,8 @@ export function Desain() {
           >
             <GarmentModel
               model3d={bentuk?.model3d ?? garments[0].model3d}
+              fabricId={config.fabricId}
+              patternId={config.patternId}
               warna={config.warna}
             />
           </Preview3D>
