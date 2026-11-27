@@ -1,8 +1,8 @@
 .preview-3d.hero-preview {
   background:
-    radial-gradient(circle at 25% 20%, rgb(180 135 74 / 22%), transparent 55%),
+    radial-gradient(circle at 25% 20%, rgb(180 135 74 / 30%), transparent 55%),
+    radial-gradient(circle at 90% 88%, rgb(122 74 43 / 12%), transparent 45%),
     var(--color-surface);
-  box-shadow: var(--shadow-contact), var(--shadow-soft);
 }
 
 .hero-poster {
@@ -13,8 +13,8 @@
   margin: 0;
   padding: var(--space-6);
   background:
-    radial-gradient(circle at 25% 20%, rgb(180 135 74 / 35%), transparent 55%),
-    var(--color-surface);
+    radial-gradient(circle at 25% 20%, rgb(180 135 74 / 38%), transparent 55%),
+    linear-gradient(160deg, rgb(244 241 233 / 32%), transparent 60%);
 }
 
 .hero-poster svg {
@@ -27,10 +27,11 @@
   inset-block-end: var(--space-4);
   inset-inline: var(--space-4);
   padding: var(--space-2) var(--space-4);
-  border: 1px solid rgb(255 255 255 / 55%);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-md);
-  background: var(--color-glass);
+  background: var(--glass-fill);
   backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
+  box-shadow: var(--glass-shadow);
   font-size: var(--text-sm);
   text-align: center;
 }

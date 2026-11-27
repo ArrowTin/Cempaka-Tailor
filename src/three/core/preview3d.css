@@ -4,9 +4,12 @@
   max-width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-contact);
+  background:
+    radial-gradient(circle at 26% 18%, rgb(180 135 74 / 26%), transparent 58%),
+    var(--color-surface);
+  box-shadow: var(--glass-shadow);
 }
 
 .preview-poster {

@@ -1,6 +1,48 @@
 .katalog {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--space-8);
+}
+
+.katalog::before,
+.katalog::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.katalog::before {
+  top: -120px;
+  left: 0;
+  width: min(100%, 680px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--field-warm), transparent);
+}
+
+.katalog::after {
+  bottom: -220px;
+  right: 0;
+  width: min(100%, 620px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--field-deep), transparent);
+}
+
+.katalog-header h1 {
+  font-size: clamp(2.25rem, 4.2vw, 2.75rem);
+  letter-spacing: -0.025em;
+}
+
+.katalog-header h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent), transparent);
 }
 
 .katalog-header p {
@@ -30,18 +72,36 @@
 
 .filter-chip {
   min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-surface);
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
   color: var(--color-muted);
   font: inherit;
   font-size: var(--text-sm);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%);
   cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    background var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.filter-chip:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 78%);
+}
+
+.filter-chip:active {
+  transform: scale(0.97);
 }
 
 .filter-chip[aria-pressed="true"] {
   border-color: var(--color-primary);
+  background: rgb(122 74 43 / 12%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 4px 12px -6px rgb(122 74 43 / 45%);
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -52,8 +112,8 @@
 
 .katalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -64,18 +124,31 @@
   grid-template-rows: auto 1fr;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 55%);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg);
-  background: var(--color-glass);
+  background: var(--glass-fill);
   backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.katalog-kartu:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    0 4px 8px rgb(27 25 23 / 8%),
+    0 32px 56px -26px rgb(27 25 23 / 28%);
 }
 
 .katalog-mini {
   display: block;
   width: 100%;
   aspect-ratio: 6 / 7;
-  background: var(--color-surface);
+  background:
+    radial-gradient(circle at 24% 18%, rgb(180 135 74 / 24%), transparent 55%),
+    var(--color-surface);
 }
 
 .katalog-kartu-isi {
@@ -83,7 +156,8 @@
   align-content: start;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--space-6);
+  border-top: 1px solid var(--glass-edge);
 }
 
 .katalog-label {
@@ -98,6 +172,8 @@
 .katalog-kartu h2 {
   margin: 0;
   font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .katalog-jenis {
@@ -125,13 +201,17 @@
 }
 
 .katalog-ajakan {
+  position: relative;
   display: grid;
   justify-items: start;
-  gap: var(--space-2);
-  padding: var(--space-6);
-  border: 1px solid var(--color-surface);
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border: 1px solid var(--glass-edge);
+  border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-lg);
-  background: var(--color-glass);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
+  box-shadow: var(--glass-shadow);
 }
 
 .katalog-ajakan h2 {

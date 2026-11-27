@@ -1,18 +1,48 @@
 .beranda {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--space-12);
+}
+
+/* Kaca butuh sesuatu di belakangnya untuk diblur */
+.beranda::before,
+.beranda::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.beranda::before {
+  top: -80px;
+  left: 0;
+  width: min(100%, 720px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--field-warm), transparent);
+}
+
+.beranda::after {
+  top: 1100px;
+  right: 0;
+  width: min(100%, 600px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--field-deep), transparent);
 }
 
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: var(--space-8);
-  padding-block: var(--space-12) var(--space-8);
+  gap: var(--space-12);
+  padding-block: var(--space-16) var(--space-12);
 }
 
 .hero h1 {
   max-width: 18ch;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  letter-spacing: -0.025em;
 }
 
 .hero-konten {
@@ -36,24 +66,49 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--space-2) var(--space-6);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   text-decoration: none;
-  transition: transform var(--motion-fast) var(--ease-out);
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out),
+    background var(--motion-fast) var(--ease-out);
 }
 
 .cta-primary {
-  background: var(--color-primary);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--color-primary) 82%, white),
+    var(--color-primary)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 2px 4px rgb(27 25 23 / 12%),
+    0 12px 24px -12px rgb(122 74 43 / 55%);
   color: var(--color-bg);
 }
 
 .cta-secondary {
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--line-soft);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
   color: var(--color-primary);
+}
+
+.cta-secondary:hover {
+  background: rgb(244 241 233 / 92%);
+  border-color: var(--color-primary);
 }
 
 .cta:hover {
   transform: translateY(-2px);
+}
+
+.cta-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    0 4px 8px rgb(27 25 23 / 12%),
+    0 18px 32px -12px rgb(122 74 43 / 60%);
 }
 
 .cta:active {
@@ -67,12 +122,25 @@
 }
 
 .section {
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--color-surface);
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--line-soft);
 }
 
 .section > h2 {
-  margin-block: 0 var(--space-6);
+  position: relative;
+  margin-block: 0 var(--space-8);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.section > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent), transparent);
 }
 
 .langkah {
@@ -86,17 +154,34 @@
 }
 
 .langkah li {
+  position: relative;
+  min-height: 132px;
   padding: var(--space-6);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
+  box-shadow: var(--glass-shadow);
   counter-increment: langkah;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.langkah li:hover {
+  transform: translateY(-3px);
 }
 
 .langkah li::before {
   content: counter(langkah, decimal-leading-zero);
-  display: block;
-  margin-bottom: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  background: rgb(180 135 74 / 14%);
   font-family: var(--font-display);
+  font-size: var(--text-sm);
   color: var(--color-primary);
 }
 
@@ -108,11 +193,16 @@
 
 .kartu {
   padding: var(--space-6);
-  border: 1px solid var(--color-surface);
-  border-radius: var(--radius-md);
-  background: var(--color-glass);
-  backdrop-filter: blur(var(--blur-sm));
-  box-shadow: var(--shadow-contact);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
+  box-shadow: var(--glass-shadow);
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.kartu:hover {
+  transform: translateY(-3px);
 }
 
 .kartu h3 {
@@ -130,12 +220,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-6);
-  border: 1px solid rgb(255 255 255 / 55%);
+  padding: var(--space-8);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg);
-  background: var(--color-glass);
+  background: var(--glass-fill);
   backdrop-filter: blur(var(--blur-sm)) saturate(1.2);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--glass-shadow);
 }
 
 .mini-config label {
@@ -148,16 +238,27 @@
 .mini-config select {
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 62%);
   color: var(--color-text);
   font: inherit;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+
+.mini-config select:hover,
+.mini-config select:focus-visible {
+  border-color: var(--color-primary);
 }
 
 .mini-hasil {
   grid-column: 1 / -1;
   margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: rgb(180 135 74 / 12%);
   font-weight: 600;
 }
 
@@ -165,5 +266,18 @@
   .hero,
   .mini-config {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-8);
+  }
+
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .mini-config {
+    padding: var(--space-6);
   }
 }
